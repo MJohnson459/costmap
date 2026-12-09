@@ -47,8 +47,7 @@ serves the route action.
 - One kind of change per PR, applied everywhere it occurs. No module-by-module splits.
 - No version bumps: `cargo release` does them.
 - No design documents in the repository.
-- `v0.1.0` and `v0.2.0` are released. To check whether a name was released, run
-  `git grep -n NAME v0.2.0 -- src`.
+- To check whether a name was released, run `git grep -n NAME v0.2.0 -- src`.
   - Released, and only renamed: keep the old name as a type alias or one-line
     forwarding method, `#[deprecated(since = "0.3.0", note = "...")]`, with a note
     naming the replacement. Add a use of it to `tests/deprecated.rs`.

@@ -64,4 +64,6 @@ pub use planning::{
 pub use tiled::{GeoReference, TiledGrid};
 #[allow(deprecated)]
 pub use types::VoxelError;
-pub use types::{CostmapError, Lattice, OccupancyGrid, cost_from_range, cost_from_unit};
+pub use types::{
+    CellRegion, CostmapError, Lattice, OccupancyGrid, cost_from_range, cost_from_unit,
+};

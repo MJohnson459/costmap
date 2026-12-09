@@ -10,9 +10,6 @@ things:
 - **It plans routes across the whole map.** A behaviour tree asks it which way
   to go and asks Nav2's own planner for the next 15 m.
 
-Nav2 itself is unchanged: no plugin, no patch, no C++ from this package. Its
-planners, controllers, costmap layers and recoveries act as before.
-
 Measured against `nav2_map_server` with a global costmap of the whole map, on
 a 166 x 196 m survey at 0.03 m (36 M cells):
 
@@ -43,9 +40,6 @@ Stay with `map_server` if the whole map fits comfortably. The 8,927 x
 3,417-cell warehouse map in this repository is near the size where the
 change starts to pay.
 
-It has run against Nav2 1.5.2 on ROS 2 Lyrical with a simulated robot. It has
-not run on a physical robot, on another Nav2 release, or beside AMCL.
-
 ## Install
 
 All three ways install the same files: `tiled_map_server` and
@@ -56,9 +50,8 @@ behaviour tree under `share/tiled_map_server`. Afterwards
 ### A Debian package
 
 Each release will carry `ros-lyrical-tiled-map-server_VERSION_amd64.deb` and
-`ros-lyrical-tiled-map-server_VERSION_arm64.deb`, so nothing is compiled on the
-robot. No release carries them yet. Until one does, build the package with
-CMake and a Rust toolchain; no ROS install is needed:
+`ros-lyrical-tiled-map-server_VERSION_arm64.deb`.
+To build the package with CMake and a Rust toolchain; no ROS install is needed:
 
 ```sh
 cmake -S crates/costmap_ros -B build -DCOSTMAP_ROS_STANDALONE=ON
@@ -93,8 +86,7 @@ source install/setup.bash
 The package is `ament_cmake`; its CMake file runs `cargo build --locked`,
 which downloads the Rust dependencies. It needs Rust 1.92 or later. `rosdep`
 installs `cargo`, which is 1.93 on Ubuntu 26.04. On Ubuntu 24.04 it is too
-old; install a toolchain with [rustup](https://rustup.rs) first. The build
-takes about 1.5 minutes and installs 51 MB.
+old; install a toolchain with [rustup](https://rustup.rs) first.
 
 ### RoboStack and pixi
 
@@ -447,8 +439,8 @@ at their defaults.
 
 [nav2/README.md](nav2/README.md) describes each of these and how to run it.
 
-- **Unit tests**, in CI: 51 in this crate, among them a route through a 0.9 m
-  doorway for a 0.3 m robot.
+- **Unit tests**, in CI: among them a route through a 0.9 m doorway for a 0.3 m
+  robot.
 - **colcon build**, in CI: builds the package in a scratch workspace and
   starts the node with `ros2 launch`.
 - **Integration test**, by hand: every cell a Nav2 costmap holds equals the

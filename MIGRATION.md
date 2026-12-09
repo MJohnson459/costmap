@@ -6,7 +6,7 @@ This section lists every change that breaks or deprecates 0.2 code. The [changel
 
 ### `Grid2d` is now `DenseGrid`
 
-The crate has a sparse grid, `TiledGrid`, beside the dense one, so the dense one is named for what it is. `Grid2d` remains as a deprecated alias and will be removed in 0.4. The `Costmap` and `OccupancyGrid` aliases are unchanged.
+The crate has a sparse grid, `TiledGrid`, beside the dense one, so the dense one is named for what it is. The `Costmap` and `OccupancyGrid` aliases are unchanged.
 
 ```rust
 // 0.2
@@ -19,7 +19,7 @@ The module `costmap::grid::grid2d` is now `costmap::grid::dense`.
 
 ### `DenseGrid` methods
 
-The constructors take a `Lattice` and a `CellRegion` where they took a `MapInfo` (see [`MapInfo` is removed](#mapinfo-is-removed)). The 0.2 constructor names are removed. The other old names still compile, with a deprecation warning, and will be removed in 0.4.
+The constructors take a `Lattice` and a `CellRegion` where they took a `MapInfo` (see [`MapInfo` is removed](#mapinfo-is-removed)).
 
 | 0.2 | 0.3 |
 | --- | --- |
@@ -28,14 +28,14 @@ The constructors take a `Lattice` and a `CellRegion` where they took a `MapInfo`
 | `Grid2d::new_with(info, f)` | `DenseGrid::from_fn(lattice, cells, f)` |
 | `Grid2d::init(info, data)` | `DenseGrid::from_vec(lattice, cells, data)` |
 | `Grid2d::init_with_value(info, data, fill)` | `DenseGrid::from_vec(lattice, cells, data)?.with_fill(fill)` |
-| `grid.width()` (deprecated) | `grid.size().x` |
-| `grid.height()` (deprecated) | `grid.size().y` |
-| `grid.iter()` (deprecated) | `grid.as_slice().iter()` |
-| `grid.iter_mut()` (deprecated) | `grid.as_mut_slice().iter_mut()` |
-| `grid.update_origin(origin)` (deprecated) | `grid.move_to(origin)` |
-| `grid.update_center(center)` (deprecated) | `grid.center_on(center)` |
-| `grid.resize_map(size, resolution, origin)` (deprecated) | `grid.reset_to(Lattice::new(origin, resolution), CellRegion::from_size(size))` |
-| `grid.reset_map(lower, upper)` (deprecated) | `grid.clear_region(CellRegion::new(lower, upper))` |
+| `grid.width()` | `grid.size().x` |
+| `grid.height()` | `grid.size().y` |
+| `grid.iter()` | `grid.as_slice().iter()` |
+| `grid.iter_mut()` | `grid.as_mut_slice().iter_mut()` |
+| `grid.update_origin(origin)` | `grid.move_to(origin)` |
+| `grid.update_center(center)` | `grid.center_on(center)` |
+| `grid.resize_map(size, resolution, origin)` | `grid.reset_to(Lattice::new(origin, resolution), CellRegion::from_size(size))` |
+| `grid.reset_map(lower, upper)` | `grid.clear_region(CellRegion::new(lower, upper))` |
 
 `with_fill` sets the value that `clear`, `move_to`, `reset_to` and `clear_region` give to new or reset cells. `filled` uses its value as the fill value; the other constructors use `Default::default`.
 
@@ -247,5 +247,5 @@ A `match` on `CostmapError` needs a wildcard arm. The enum gains `InvalidArgumen
 
 ### Dependencies
 
-- glam 0.30 to 0.33. Types such as `Vec2` in this crate's API are glam's, so a dependent crate must use the same glam version.
-- rerun 0.33 to 0.34, behind the `rerun` feature.
+- glam 0.30 to 0.34
+- rerun 0.29 to 0.34, behind the `rerun` feature.

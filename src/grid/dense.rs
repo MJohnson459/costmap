@@ -24,7 +24,7 @@ use crate::types::{Bounds, CellRegion, CostmapError, Lattice};
 /// leaves the lattice alone, so a cell keeps its name.
 ///
 /// ```
-/// use costmap::{Costmap, Lattice, types::{COST_FREE, CellRegion}};
+/// use costmap::{CellRegion, Costmap, Lattice, types::COST_FREE};
 /// use glam::{DVec2, UVec2};
 ///
 /// // 200 x 200 cells of 0.05 m with the corner of cell (0, 0) at (-5, -5).
@@ -317,9 +317,7 @@ impl<T> DenseGrid<T> {
     }
 
     /// All cells as a slice in row-major order, starting at the first cell of
-    /// [`Self::cells`].
-    ///
-    /// Row `y` of the rectangle occupies `[y * width, (y + 1) * width)`.
+    /// [`Self::cells`]. [`Self::rows`] splits it into rows.
     #[inline]
     pub fn as_slice(&self) -> &[T] {
         &self.data
@@ -330,6 +328,25 @@ impl<T> DenseGrid<T> {
     #[inline]
     pub fn as_mut_slice(&mut self) -> &mut [T] {
         &mut self.data
+    }
+
+    /// The rows of [`Self::cells`] as slices, bottom row first. Row `i` holds the
+    /// cells at `y = cells().min.y + i`, from `x = cells().min.x` rightward, so
+    /// `enumerate` over the rows and their cells gives each cell's offset from the
+    /// first cell held.
+    ///
+    /// ```
+    /// use costmap::{CellRegion, DenseGrid, Lattice};
+    /// use glam::{DVec2, IVec2, UVec2};
+    ///
+    /// let cells = CellRegion::sized(IVec2::new(-2, 5), UVec2::new(3, 2));
+    /// let grid = DenseGrid::from_fn(Lattice::new(DVec2::ZERO, 1.0), cells, |c| 10 * c.x + c.y);
+    /// let rows: Vec<&[i32]> = grid.rows().collect();
+    /// assert_eq!(rows, [[-15, -5, 5], [-14, -4, 6]]);
+    /// ```
+    pub fn rows(&self) -> impl ExactSizeIterator<Item = &[T]> + DoubleEndedIterator {
+        let width = self.size.x as usize;
+        (0..self.size.y as usize).map(move |y| &self.data[y * width..][..width])
     }
 
     /// Iterate over all cells in row-major order.

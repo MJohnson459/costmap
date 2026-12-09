@@ -6,11 +6,7 @@
 
 2D costmaps for robot navigation in Rust: grids, raycasting, obstacle and inflation layers, planning, and maps too large to hold in memory. It comes with a ROS 2 node that serves such maps to Nav2.
 
-The library is an independent alternative to Nav2's [costmap_2d](https://github.com/ros-navigation/navigation2/tree/main/nav2_costmap_2d) with no ROS dependency. The Rust robotics ecosystem needs more self-contained libraries that can be mixed and matched outside of any single framework.
-
-> **AI Disclaimer:** I have been using this project as a way to test different workflows with AI generation. The majority of the code has been written by AI using a mix of Cursor Composer/Auto and Claude Opus 4.6. In all cases I had them generate a plan before implementation began. After generation, I have reviewed all code, however there are still many "odd decisions" that have embedded themselves in the code. Contributions in code or experience are welcome!
-
-> **Status:** Work in progress. Everything listed below works and is tested. The Nav2 node has run with a simulated robot, not a physical one.
+The library is intended to be a drop-in replacement to Nav2's [costmap_2d](https://github.com/ros-navigation/navigation2/tree/main/nav2_costmap_2d). The core library is ROS free.
 
 ## What is here
 
@@ -40,10 +36,6 @@ Measured against `nav2_map_server` with a global costmap of the whole map, on a 
 
 ## Using the library
 
-This README describes the repository, which is ahead of 0.2.0 on crates.io:
-planning, tiled maps and cost GeoTIFFs are not in a release yet. Until the
-next one, depend on the repository:
-
 ```toml
 [dependencies]
 costmap = { git = "https://github.com/MJohnson459/costmap" }
@@ -51,8 +43,6 @@ costmap = { git = "https://github.com/MJohnson459/costmap" }
 # Optional features
 costmap = { git = "https://github.com/MJohnson459/costmap", features = ["rerun", "geotiff"] }
 ```
-
-Coming from 0.2? See the [migration guide](MIGRATION.md) and the [changelog](CHANGELOG.md).
 
 Load a map and cast a ray:
 

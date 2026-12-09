@@ -214,7 +214,10 @@ pub fn log_footprint_polygon(
 fn occupancy_to_l_bytes(grid: &OccupancyGrid) -> (u32, u32, Vec<u8>) {
     let width = grid.size().x;
     let height = grid.size().y;
-    let cells = rows_top_down(grid.as_slice(), width)
+    let cells = grid
+        .rows()
+        .rev()
+        .flatten()
         .map(|&value| value as u8)
         .collect();
     (width, height, cells)
@@ -228,15 +231,13 @@ fn occupancy_to_l_bytes(grid: &OccupancyGrid) -> (u32, u32, Vec<u8>) {
 fn costmap_to_l_bytes(grid: &Costmap) -> (u32, u32, Vec<u8>) {
     let width = grid.size().x;
     let height = grid.size().y;
-    let cells = rows_top_down(grid.as_slice(), width)
+    let cells = grid
+        .rows()
+        .rev()
+        .flatten()
         .map(|&cost| cost_to_rviz_value(cost))
         .collect();
     (width, height, cells)
-}
-
-/// The cells of a row-major grid `width` wide, last row first.
-fn rows_top_down<T>(cells: &[T], width: u32) -> impl Iterator<Item = &T> {
-    cells.chunks_exact(width.max(1) as usize).rev().flatten()
 }
 
 /// Translate a raw `costmap_2d` cost into the value convention Rerun's `RvizCostmap`
