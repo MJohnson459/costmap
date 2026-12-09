@@ -2,6 +2,12 @@
 
 ## 0.2 to 0.3
 
+0.3.0 is unreleased. `Cargo.toml` still says 0.2.0, and `since = "0.3.0"` on a deprecation names the coming release. Until 0.3.0 is published, pin a revision:
+
+```toml
+costmap = { git = "https://github.com/MJohnson459/costmap", rev = "<commit>" }
+```
+
 This section lists every change that breaks or deprecates 0.2 code. The [changelog](CHANGELOG.md) lists what 0.3 adds.
 
 ### `Grid2d` is now `DenseGrid`
