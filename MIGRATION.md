@@ -128,17 +128,14 @@ let cost = grid.get(IVec2::new(5, 2));
 
 ### Cell conversions go through `Lattice`
 
-A `Lattice` places a grid's cells in the world: `anchor` is the lower-left corner of cell (0, 0) and `resolution` the cell size in metres. `DenseGrid::lattice` and `TiledGrid::lattice` return one. Its methods are Nav2's `worldToMap` and `mapToWorld` under names that say what they return. The `DenseGrid` and `TiledGrid` conversion methods are removed. `TiledGrid` is new in 0.3, so its rows matter only to code pinned to an earlier revision.
+A `Lattice` places a grid's cells in the world: `anchor` is the lower-left corner of cell (0, 0) and `resolution` the cell size in metres. `DenseGrid::lattice` and `TiledGrid::lattice` return one. Its methods are Nav2's `worldToMap` and `mapToWorld` under names that say what they return. The `DenseGrid` conversion methods are removed.
 
-| before | 0.3 |
+| 0.2 | 0.3 |
 | --- | --- |
 | `grid.world_to_map(p)` | `grid.lattice().cell_at(p)`, then `grid.get(cell)` |
 | `grid.map_to_world(cell)` | `grid.lattice().cell_center(cell)` |
 | `grid.world_to_map_continuous(p)` | `grid.lattice().to_cells(p)`, a `DVec2` |
 | `grid.map_to_world_continuous(v)` | `grid.lattice().from_cells(v)`, takes a `DVec2` |
-| `tiled.world_to_cell(p)` | `tiled.lattice().cell_at(p)` |
-| `tiled.cell_origin(cell)` | `tiled.lattice().cell_corner(cell)` |
-| `tiled.cell_center(cell)` | `tiled.lattice().cell_center(cell)` |
 
 `cell_at` returns a cell for every position, rounding toward negative infinity; `get` returns `None` for a cell outside the grid, where `world_to_map` returned `None`. `to_cells` does no bounds check: where `world_to_map_continuous` returned `None`, test the result against `grid.cells()`. `lattice().cell_corner(cell)` gives the lower-left corner of a cell.
 
