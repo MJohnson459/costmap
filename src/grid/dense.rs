@@ -24,7 +24,7 @@ use crate::types::{Bounds, CellRegion, CostmapError, Lattice};
 /// leaves the lattice alone, so a cell keeps its name.
 ///
 /// ```
-/// use costmap::{Costmap, Lattice, types::{COST_FREE, CellRegion}};
+/// use costmap::{CellRegion, Costmap, Lattice, types::COST_FREE};
 /// use glam::{DVec2, UVec2};
 ///
 /// // 200 x 200 cells of 0.05 m with the corner of cell (0, 0) at (-5, -5).
