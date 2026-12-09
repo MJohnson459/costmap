@@ -18,6 +18,7 @@ Breaking changes have their own guide: [MIGRATION.md](MIGRATION.md).
 - **`ObstacleLayer`.** Marks sensor hits, clears along beams and forgets obstacles after a set time.
 - **`cost_from_occupancy`, `occupancy_from_cost`, `costmap_from_occupancy`.** Nav2's `StaticLayer` rule and its inverse.
 - **`tiled_map_server`.** A ROS 2 package for Nav2 on `rmw_zenoh_cpp`, built from the `costmap_ros` crate. Its node takes the place of `nav2_map_server`: it publishes a window of the map around the robot and plans routes across the whole map for Nav2's planner to follow. `costmap-from-ros-map` converts a ROS map to a cost GeoTIFF. It installs from a Debian package, with colcon, or as a conda package.
+- `DenseGrid::rows` yields a grid's rows as slices, bottom row first.
 
 ### Changed
 
