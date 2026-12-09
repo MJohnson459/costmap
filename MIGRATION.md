@@ -247,5 +247,5 @@ A `match` on `CostmapError` needs a wildcard arm. The enum gains `InvalidArgumen
 
 ### Dependencies
 
-- glam 0.30 to 0.33. Types such as `Vec2` in this crate's API are glam's, so a dependent crate must use the same glam version.
-- rerun 0.33 to 0.34, behind the `rerun` feature.
+- glam 0.30 to 0.34. Types such as `Vec2` in this crate's API are glam's, so a dependent crate must depend on `glam = "0.34"`.
+- rerun 0.29 to 0.34, behind the `rerun` feature.
